@@ -45,7 +45,18 @@ typedef struct {
     size_t dropped; /**< Errors that could not be stored. */
 } ErrorList;
 
-/** @cond */
+/**
+ * @def PRINTF_LIKE(fmt, args)
+ * @brief Enables compile-time checking of printf-style arguments.
+ *
+ * On GCC and Clang (which define '__GNUC__') this expands to the
+ * 'format' attribute, so with '-Wall' the compiler warns when the
+ * arguments do not match the format string. On other compilers it
+ * expands to nothing: the code still builds, without the check.
+ *
+ * @param fmt  Position (starting at 1) of the format string parameter.
+ * @param args Position of the first argument to check, the '...'.
+ */
 #if defined(__GNUC__)
 #define PRINTF_LIKE(fmt, args) __attribute__((format(printf, fmt, args)))
 #else
